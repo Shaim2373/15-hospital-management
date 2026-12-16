@@ -50,7 +50,7 @@ npm start
 Appointment records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
 ## Scope
-This is a portfolio clinic demo, not a hospital information system. Never use real patient data. Add strict role-based access, audit logging, encryption, backups and compliance review before any real healthcare use.
+Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio clinic demo, not a hospital information system. Never use real patient data. Add strict role-based access, audit logging, encryption, backups and compliance review before any real healthcare use.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
