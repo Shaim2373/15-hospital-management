@@ -48,7 +48,7 @@ npm start
 ```
 
 ## Not included yet
-Calendar views, scheduling conflict detection, doctor/patient role separation, medical records, prescriptions, billing and audit logging. Never use real patient data. This is not a hospital information system.
+All authenticated users currently share the same dataset; per-user record ownership/isolation is not implemented. Calendar views, scheduling conflict detection, doctor/patient role separation, medical records, prescriptions, billing and audit logging. Never use real patient data. This is not a hospital information system.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
