@@ -1,25 +1,18 @@
 # CarePoint — Clinic Appointment Management
 
-Clinic appointment dashboard with fictional sample data, a browser-local demo UI, and a separately testable Node.js REST API.
+A clinic appointment portfolio application using fictional sample data, with a Node.js REST API and SQLite persistence.
 
-## Browser UI
-- Manage appointment records
-- Change appointment status and filter the daily schedule
-- Browser-local sample data and localStorage persistence
+## Features
+- Manage appointment records in the browser interface
+- Change appointment status and filter the schedule
+- REST API for appointment CRUD and search
+- SQLite persistence for API records
+- Register/login interface with bearer-token storage
+- Optional API authentication enforcement
 
-The browser UI currently stores demo state in localStorage; it is **not yet wired to the REST API**. Use fictional data only.
+Use fictional data only. This is not a certified medical record system.
 
-## REST API
-- `GET /api/health`
-- `GET /api/appointments?q=keyword`
-- `GET /api/appointments/:id`
-- `POST /api/appointments` — `{"patientName":"Sample Patient","doctor":"Dr Example","time":"09:00","status":"scheduled"}`
-- `PATCH /api/appointments/:id`
-- `DELETE /api/appointments/:id`
-- Optional bearer-token authentication via `/api/auth/register`, `/api/auth/login`, and `/api/auth/me`
-- SQLite persistence and request validation
-
-## Run and test
+## Run locally
 Requirements: Node.js 20+ and npm.
 
 ```bash
@@ -30,7 +23,17 @@ npm start
 
 Open http://localhost:3000.
 
-To require authentication, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true`.
+## API
+- `GET /api/health`
+- `GET /api/appointments?q=keyword`
+- `GET /api/appointments/:id`
+- `POST /api/appointments` — `{"patientName":"Sample Patient","doctor":"Dr Example","time":"09:00","status":"scheduled"}`
+- `PATCH /api/appointments/:id`
+- `DELETE /api/appointments/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+
+## Authentication and storage
+Authentication is optional by default. To require a valid bearer token for appointment API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
 
 Bash:
 ```bash
@@ -44,13 +47,13 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Credentials are stored in `data/users.json`; appointment records use SQLite in `data/app.sqlite`.
+Appointment records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
-## Limitations
-The UI and API are separate; authentication is optional unless enabled. This is a portfolio demo, not a hospital information system. Never use real patient data.
+## Scope
+This is a portfolio clinic demo, not a hospital information system. Never use real patient data. Add strict role-based access, audit logging, encryption, backups and compliance review before any real healthcare use.
 
 ## Stack
-HTML · CSS · Vanilla JavaScript · Node.js · SQLite
+HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
 
 ## License
 MIT
